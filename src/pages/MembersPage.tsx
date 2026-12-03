@@ -1,25 +1,32 @@
 import { Link } from 'react-router-dom';
-import { MemberDistribution } from '../components/MemberDistribution';
 import { memberTeams } from '../data/membership';
 
 export function MembersPage() {
   return <div className="members-page">
     <div className="content-width members-content">
-      <div className="members-introduction">
-        <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Members</span></nav>
+      <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Members</span></nav>
+      <header className="members-introduction">
         <h1>Core 16 Members</h1>
         <p>Meet the students who research markets and help make investment decisions for the fund.</p>
-      </div>
-      <section className="members-teams" aria-label="Research teams">
-      <div className="member-team-grid">{memberTeams.map(team => <article className="member-team" key={team.id}>
-        <h2 style={{ borderColor: team.color }}>{team.name}</h2>
-        <ul>{team.members.map(member => <li key={member.id}>
-          <span>{member.name}</span>
-          {member.role && <small>{member.role}</small>}
-        </li>)}</ul>
-      </article>)}</div>
+      </header>
+      <section className="member-team-grid" aria-label="Research teams">
+        {memberTeams.map(team => (
+          <article className="member-team" key={team.id} style={{ borderTopColor: team.color }}>
+            <header>
+              <h2>{team.name}</h2>
+              <span>{team.members.length} members</span>
+            </header>
+            <ul>
+              {team.members.map(member => (
+                <li key={member.id}>
+                  <span>{member.name}</span>
+                  {member.role && <small>{member.role}</small>}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
       </section>
-      <MemberDistribution />
     </div>
     <section className="member-verification" aria-labelledby="member-verification-title">
       <div className="content-width member-verification-inner">
