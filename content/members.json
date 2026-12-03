@@ -1,182 +1,102 @@
 [
   {
-    "id": "equities-1",
-    "name": "",
-    "team": "equities"
+    "id": "robert-bishop",
+    "name": "Robert Bishop",
+    "team": "macroeconomics",
+    "role": "Executive Oversight"
   },
   {
-    "id": "equities-2",
-    "name": "",
-    "team": "equities"
+    "id": "amelie-jahncke",
+    "name": "Amelie Jahncke",
+    "team": "macroeconomics",
+    "role": "Team Lead"
   },
   {
-    "id": "equities-3",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-4",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-5",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-6",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "macroeconomics-1",
-    "name": "",
+    "id": "jonah-jones",
+    "name": "Jonah Jones",
     "team": "macroeconomics"
   },
   {
-    "id": "macroeconomics-2",
-    "name": "",
+    "id": "lawson-frizzell",
+    "name": "Lawson Frizzell",
     "team": "macroeconomics"
   },
   {
-    "id": "macroeconomics-3",
-    "name": "",
+    "id": "micah-brown",
+    "name": "Micah Brown",
     "team": "macroeconomics"
   },
   {
-    "id": "macroeconomics-4",
-    "name": "",
-    "team": "macroeconomics"
+    "id": "danh-le",
+    "name": "Danh Le",
+    "team": "equities",
+    "role": "Executive Oversight"
   },
   {
-    "id": "macroeconomics-5",
-    "name": "",
-    "team": "macroeconomics"
+    "id": "adam-el-abbassi",
+    "name": "Adam El abbassi",
+    "team": "equities",
+    "role": "Team Lead"
   },
   {
-    "id": "macroeconomics-6",
-    "name": "",
-    "team": "macroeconomics"
+    "id": "aidan-miller",
+    "name": "Aidan Miller",
+    "team": "equities",
+    "role": "Sr. Analyst"
   },
   {
-    "id": "macroeconomics-7",
-    "name": "",
-    "team": "macroeconomics"
+    "id": "dennis-pham",
+    "name": "Dennis Pham",
+    "team": "equities",
+    "role": "Analyst"
   },
   {
-    "id": "macroeconomics-8",
-    "name": "",
-    "team": "macroeconomics"
+    "id": "nicholas-harvey",
+    "name": "Nicholas Harvey",
+    "team": "equities",
+    "role": "Analyst"
   },
   {
-    "id": "fixed-income-1",
-    "name": "",
-    "team": "fixed-income"
+    "id": "valerie-derkavets",
+    "name": "Valerie Derkavets",
+    "team": "equities",
+    "role": "Analyst"
   },
   {
-    "id": "fixed-income-2",
-    "name": "",
-    "team": "fixed-income"
+    "id": "riley-murray",
+    "name": "Riley Murray",
+    "team": "commodities",
+    "role": "Executive Oversight"
   },
   {
-    "id": "fixed-income-3",
-    "name": "",
-    "team": "fixed-income"
-  },
-  {
-    "id": "fixed-income-4",
-    "name": "",
-    "team": "fixed-income"
-  },
-  {
-    "id": "commodities-1",
-    "name": "",
+    "id": "grey-fisher",
+    "name": "Grey Fisher",
     "team": "commodities"
   },
   {
-    "id": "commodities-2",
-    "name": "",
+    "id": "semawi-deneke",
+    "name": "Semawi Deneke",
     "team": "commodities"
   },
   {
-    "id": "commodities-3",
-    "name": "",
+    "id": "thomas-klosterman",
+    "name": "Thomas Klosterman",
     "team": "commodities"
   },
   {
-    "id": "equities-7",
-    "name": "",
-    "team": "equities"
+    "id": "matthias-hall",
+    "name": "Matthias Hall",
+    "team": "fixed-income",
+    "role": "Executive Oversight"
   },
   {
-    "id": "equities-8",
-    "name": "",
-    "team": "equities"
+    "id": "andrew-peterson",
+    "name": "Andrew Peterson",
+    "team": "fixed-income"
   },
   {
-    "id": "equities-9",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-10",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-11",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-12",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-13",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-14",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-15",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-16",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-17",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-18",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-19",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "equities-20",
-    "name": "",
-    "team": "equities"
-  },
-  {
-    "id": "commodities-4",
-    "name": "",
-    "team": "commodities"
+    "id": "keane-sood",
+    "name": "Keane Sood",
+    "team": "fixed-income"
   }
 ]

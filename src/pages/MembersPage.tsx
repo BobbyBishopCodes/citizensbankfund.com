@@ -1,26 +1,25 @@
 import { Link } from 'react-router-dom';
 import { MemberDistribution } from '../components/MemberDistribution';
-import { memberTeams, memberShare } from '../data/membership';
+import { memberTeams } from '../data/membership';
 
 export function MembersPage() {
   return <div className="members-page">
     <div className="content-width members-content">
-    <div className="members-overview">
       <div className="members-introduction">
         <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Members</span></nav>
-        <h1>Our Members</h1>
-        <p>The Citizens Bank Fund gives East Tennessee State University students hands-on experience in investment research and portfolio decisions. Many of our members have gone on to work at major financial firms, building on the experience they gained here.</p>
+        <h1>Core 16 Members</h1>
+        <p>Meet the students who research markets and help make investment decisions for the fund.</p>
       </div>
-      <MemberDistribution />
-    </div>
-    <section className="members-teams" aria-labelledby="members-teams-title">
-      <h2 id="members-teams-title" className="leadership-section-title">Our Teams</h2>
+      <section className="members-teams" aria-label="Research teams">
       <div className="member-team-grid">{memberTeams.map(team => <article className="member-team" key={team.id}>
-        <h3 style={{ borderColor: team.color }}>{team.name}</h3>
-        <p>{team.description}</p>
-        <dl><div><dt>Members</dt><dd>{team.count}</dd></div><div><dt>of total</dt><dd>{memberShare(team.count)}</dd></div></dl>
+        <h2 style={{ borderColor: team.color }}>{team.name}</h2>
+        <ul>{team.members.map(member => <li key={member.id}>
+          <span>{member.name}</span>
+          {member.role && <small>{member.role}</small>}
+        </li>)}</ul>
       </article>)}</div>
-    </section>
+      </section>
+      <MemberDistribution />
     </div>
     <section className="member-verification" aria-labelledby="member-verification-title">
       <div className="content-width member-verification-inner">
