@@ -265,6 +265,18 @@ main:focus { outline: none; }
 .members-introduction::after { content: ''; position: absolute; z-index: -1; inset: 0 3% 0 auto; width: 30%; background: url('/assets/branding/ship.webp') center / contain no-repeat; filter: brightness(0) invert(1); opacity: .16; }
 .members-introduction h1 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.15; letter-spacing: -.04em; font-weight: 600; }
 .members-introduction p { margin-top: 14px; max-width: min(47ch, 67%); color: #e2e9f0; line-height: 1.65; }
+.member-executives { margin-top: 32px; }
+.member-executives .leadership-section-title { margin-bottom: 14px; }
+.member-executives ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; background: var(--paper); border-block: 1px solid var(--line); }
+.member-executives li { padding: 18px 20px; }
+.member-executives strong { display: block; color: var(--navy); font-weight: 600; }
+.member-executives span { display: block; margin-top: 5px; color: #536579; font-size: 13px; line-height: 1.45; }
+@media (max-width: 1000px) {
+  .member-executives ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .member-executives li { padding: 14px 12px; }
+}
 .member-team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 36px; }
 .member-team { border-top: 3px solid; }
 .member-team header { padding: 16px 0 14px; border-bottom: 1px solid var(--line); }

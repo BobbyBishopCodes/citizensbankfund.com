@@ -1,9 +1,31 @@
 [
   {
+    "id": "riley-murray",
+    "name": "Riley Murray",
+    "team": "commodities",
+    "role": "Executive Oversight",
+    "officerTitle": "Co-President"
+  },
+  {
+    "id": "danh-le",
+    "name": "Danh Le",
+    "team": "equities",
+    "role": "Executive Oversight",
+    "officerTitle": "Co-President"
+  },
+  {
+    "id": "matthias-hall",
+    "name": "Matthias Hall",
+    "team": "fixed-income",
+    "role": "Executive Oversight",
+    "officerTitle": "Vice-President"
+  },
+  {
     "id": "robert-bishop",
     "name": "Robert Bishop",
     "team": "macroeconomics",
-    "role": "Executive Oversight"
+    "role": "Executive Oversight",
+    "officerTitle": "Secretary"
   },
   {
     "id": "amelie-jahncke",
@@ -25,12 +47,6 @@
     "id": "micah-brown",
     "name": "Micah Brown",
     "team": "macroeconomics"
-  },
-  {
-    "id": "danh-le",
-    "name": "Danh Le",
-    "team": "equities",
-    "role": "Executive Oversight"
   },
   {
     "id": "adam-el-abbassi",
@@ -63,12 +79,6 @@
     "role": "Analyst"
   },
   {
-    "id": "riley-murray",
-    "name": "Riley Murray",
-    "team": "commodities",
-    "role": "Executive Oversight"
-  },
-  {
     "id": "grey-fisher",
     "name": "Grey Fisher",
     "team": "commodities"
@@ -82,12 +92,6 @@
     "id": "thomas-klosterman",
     "name": "Thomas Klosterman",
     "team": "commodities"
-  },
-  {
-    "id": "matthias-hall",
-    "name": "Matthias Hall",
-    "team": "fixed-income",
-    "role": "Executive Oversight"
   },
   {
     "id": "andrew-peterson",

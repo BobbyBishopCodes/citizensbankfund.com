@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { memberTeams } from '../data/membership';
+import { executiveMembers, memberTeams } from '../data/membership';
 
 export function MembersPage() {
   return <div className="members-page">
@@ -9,6 +9,17 @@ export function MembersPage() {
         <h1>Core 16 Members</h1>
         <p>Meet the students who research markets and help make investment decisions for the fund.</p>
       </header>
+      <section className="member-executives" aria-labelledby="executive-team-title">
+        <h2 id="executive-team-title" className="leadership-section-title">Executive Team</h2>
+        <ul>
+          {executiveMembers.map(member => (
+            <li key={member.id}>
+              <strong>{member.name}</strong>
+              <span>{member.officerTitle}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="member-team-grid" aria-label="Research teams">
         {memberTeams.map(team => (
           <article className="member-team" key={team.id} style={{ borderTopColor: team.color }}>
