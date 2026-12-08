@@ -37,11 +37,6 @@ export const leadership: { id: string; title: string; members: Leader[] }[] = [
       biography: "Timothy is a junior studying Finance, Economics, Accounting, and Spanish. He's aspiring to go into Financial Planning/Wealth Management.",
       linkedin: 'https://www.linkedin.com/in/timothypreshong/',
     },
-    {
-      name: 'Saron Berhanu', role: 'Equities Team Lead',
-      biography: "Saron is a senior studying Finance. She's aspiring to go into investment banking.",
-      linkedin: 'https://www.linkedin.com/in/saronberhanu/',
-    },
   ] },
   { id: 'fixed-income-leadership', title: 'Fixed Income Team', members: [
     {
