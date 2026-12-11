@@ -3,7 +3,7 @@ import { join, resolve } from 'node:path';
 
 const directory = resolve(process.argv[2] ?? '.local/pages-preview');
 const holdings = JSON.parse(await readFile('content/portfolio/holdings.json', 'utf8'));
-const snapshot = JSON.parse(await readFile('content/macro/snapshot.json', 'utf8'));
+const snapshot = JSON.parse(await readFile(process.argv[3] ?? 'content/macro/snapshot.json', 'utf8'));
 const fedRates = JSON.parse(await readFile('content/macro/fed-rates.json', 'utf8'));
 const symbols = holdings.positions.filter(position => position.symbol).map(position => position.symbol);
 const listed = snapshot.positions.map(position => position.ticker);

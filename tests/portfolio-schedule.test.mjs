@@ -1,8 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { parseDocument } from 'yaml';
 import { shouldRefresh, shouldRefreshForecast } from '../scripts/portfolio/schedule.mjs';
+
+test('macro refresh checks the candidate before replacing the committed snapshot', async () => {
+  const action = parseDocument(await readFile(new URL('../.github/actions/refresh-macro/action.yml', import.meta.url), 'utf8'));
+  assert.deepEqual(action.errors, []);
+  const steps = action.toJS().runs.steps;
+  const testModel = steps.findIndex(step => step.run?.includes('tests/var_irf_checks.R'));
+  const refresh = steps.findIndex(step => step.run?.includes('scripts/refresh-macro.R'));
+  assert.ok(testModel >= 0 && testModel < refresh);
+  assert.ok(steps.every(step => !step['continue-on-error']));
+  assert.deepEqual(steps.filter(step => step.env?.FRED_API_KEY).map(step => step.if),
+    ["inputs.forecast-only == 'true'", "inputs.forecast-only != 'true'"]);
+  assert.match(steps.at(-1).run, /macro-static\.mjs .*macro-candidate\.json\nmv .*macro-candidate\.json content\/macro\/snapshot\.json/);
+  const snapshot = await readFile('content/macro/snapshot.json', 'utf8');
+  const result = spawnSync(process.execPath, ['scripts/macro-static.mjs', '.local/macro-check', 'content/portfolio/holdings.json'], { encoding: 'utf8' });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Macro responses do not match/);
+  assert.equal(await readFile('content/macro/snapshot.json', 'utf8'), snapshot);
+});
 
 test('scheduled window follows New York time in summer and winter, including closing quotes', () => {
   for (const [date, expected] of [
@@ -37,8 +56,7 @@ test('publishing requires successful market export and validation before deploym
   const steps = workflow.jobs.build.steps;
   const refreshCluster = steps.findIndex(step => step.run === 'python scripts/portfolio/fetch-cluster-analysis.py');
   const refreshModel = steps.findIndex(step => step.run === 'npm run model:refresh');
-  const refreshMacro = steps.findIndex(step => step.run?.startsWith('Rscript --vanilla scripts/refresh-macro.R'));
-  const refreshForecast = steps.findIndex(step => step.run === 'Rscript --vanilla scripts/refresh-forecast.R content/macro/snapshot.json');
+  const refreshMacro = steps.findIndex(step => step.uses === './.github/actions/refresh-macro');
   const buildSite = steps.findIndex(step => step.run === 'npm run build:preview');
   const checkCluster = steps.findIndex(step => step.run === 'node scripts/portfolio-static.mjs check-cluster');
   const market = steps.findIndex(step => step.run === 'node scripts/portfolio-static.mjs export market');
@@ -48,14 +66,17 @@ test('publishing requires successful market export and validation before deploym
   assert.ok(refreshCluster >= 0 && refreshCluster < checkCluster && checkCluster < market);
   assert.ok(refreshModel >= 0 && refreshModel < buildSite && buildSite < market);
   assert.ok(refreshMacro >= 0 && refreshMacro < buildSite);
-  assert.ok(refreshForecast >= 0 && refreshForecast < buildSite);
+  assert.equal(steps[refreshMacro]['continue-on-error'], true);
+  assert.equal(steps[refreshMacro].with['forecast-only'], "${{ github.event_name == 'schedule' }}");
+  assert.ok(steps.some(step => step.if === "steps.macro-refresh.outcome == 'failure'"));
+  for (const i of [market, check, upload]) assert.notEqual(steps[i]['continue-on-error'], true);
   assert.equal(workflow.jobs.schedule.outputs.forecast, '${{ steps.window.outputs.forecast }}');
   assert.notEqual(steps[refreshModel]['continue-on-error'], true);
   assert.ok(steps.some(step => step.run?.includes('git add') && step.run.includes('content/portfolio/black-litterman-history.json')));
   assert.notEqual(steps[refreshCluster]['continue-on-error'], true);
   assert.notEqual(steps[checkCluster]['continue-on-error'], true);
   assert.deepEqual(steps.filter(step => step.env?.FINNHUB_API_KEY).map(step => step.run), ['node scripts/portfolio-static.mjs export market', 'node scripts/check-pages-preview.mjs']);
-  assert.deepEqual(steps.filter(step => step.env?.FRED_API_KEY).map(step => step.id), ['forecast-refresh', 'macro-refresh']);
+  assert.deepEqual(steps.filter(step => step.with?.['fred-key']).map(step => step.id), ['macro-refresh']);
   assert.equal(steps.find(step => step.id === 'risk-history')['continue-on-error'], true);
   assert.deepEqual(workflow.jobs.build.permissions, { contents: 'write' });
   assert.equal(steps[upload].with.path, '.local/pages-preview');

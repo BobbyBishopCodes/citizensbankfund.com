@@ -73,42 +73,18 @@ jobs:
         run: python scripts/portfolio/render-cluster-charts.py
       - name: Verify analysis matches the current holdings
         run: node scripts/portfolio-static.mjs check-cluster
-      - name: Check out IRF model
-        if: github.event_name != 'schedule'
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          repository: BobbyBishopCodes/CPI_PPI_VAR-Impulse_Response_Functions
-          ref: 3d24a8ee83503123e88dadedf7243f3caff507a6
-          path: .local/irf-model
-          persist-credentials: false
-      - name: Set up R
-        if: github.event_name != 'schedule' || needs.schedule.outputs.forecast == 'true'
-        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
-        with:
-          use-public-rspm: true
-      - name: Install macro model packages
-        if: github.event_name != 'schedule' || needs.schedule.outputs.forecast == 'true'
-        run: Rscript -e 'install.packages(c("quantmod", "zoo", "vars", "tseries", "jsonlite"))'
-      - name: Check forecast calendar
-        if: github.event_name != 'schedule' || needs.schedule.outputs.forecast == 'true'
-        run: Rscript --vanilla tests/forecast-cpi-ppi.R
-      - name: Refresh CPI and PPI forecast
-        if: github.event_name == 'schedule' && needs.schedule.outputs.forecast == 'true'
-        id: forecast-refresh
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: Rscript --vanilla scripts/refresh-forecast.R content/macro/snapshot.json
-      - name: Test macro model
-        if: github.event_name != 'schedule'
-        working-directory: .local/irf-model
-        run: Rscript --vanilla tests/var_irf_checks.R
-      - name: Refresh CPI, PPI and position responses
-        if: github.event_name != 'schedule'
-        id: macro-refresh
+      - name: Refresh macro snapshot
+        uses: ./.github/actions/refresh-macro
         timeout-minutes: 45
-        env:
-          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
-        run: Rscript --vanilla scripts/refresh-macro.R .local/irf-model/VAR_IRF_CPI_PPI.R content/macro/snapshot.json
+        id: macro-refresh
+        if: github.event_name != 'schedule' || needs.schedule.outputs.forecast == 'true'
+        continue-on-error: true
+        with:
+          forecast-only: ${{ github.event_name == 'schedule' }}
+          fred-key: ${{ secrets.FRED_API_KEY }}
+      - name: Report macro fallback
+        if: steps.macro-refresh.outcome == 'failure'
+        run: echo "::warning::Macro refresh failed. Using the committed snapshot subject to holdings and data validation."
 
       - name: Refresh Fed target range
         id: fed-refresh
@@ -129,7 +105,7 @@ jobs:
           FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}
         run: node scripts/check-pages-preview.mjs
       - name: Save refreshed analysis caches to repository
-        if: steps.risk-history.outcome == 'success' || steps.cluster-analysis.outcome == 'success' || steps.macro-refresh.outcome == 'success' || steps.forecast-refresh.outcome == 'success' || steps.fed-refresh.outcome == 'success'
+        if: steps.risk-history.outcome == 'success' || steps.cluster-analysis.outcome == 'success' || steps.macro-refresh.outcome == 'success' || steps.fed-refresh.outcome == 'success'
         continue-on-error: true
         run: |
           git add content/portfolio/risk-history.json content/portfolio/cluster-analysis.json public/assets/portfolio/pca-clusters.svg content/portfolio/black-litterman-history.json content/macro/snapshot.json content/macro/fed-rates.json

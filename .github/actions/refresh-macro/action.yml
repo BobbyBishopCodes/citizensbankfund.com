@@ -1,0 +1,55 @@
+name: Refresh macro snapshot
+description: Test the model and promote only a validated snapshot
+inputs:
+  forecast-only:
+    description: Update only the forecast on scheduled runs
+    default: 'false'
+  fred-key:
+    description: Optional FRED key for data refresh
+    required: false
+runs:
+  using: composite
+  steps:
+    - name: Check out IRF model
+      if: inputs.forecast-only != 'true'
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      with:
+        repository: BobbyBishopCodes/CPI_PPI_VAR-Impulse_Response_Functions
+        ref: 3d24a8ee83503123e88dadedf7243f3caff507a6
+        path: .local/irf-model
+        persist-credentials: false
+    - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+      with:
+        r-version: '4.6.2'
+    - name: Install R dependencies and check forecast calendar
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends libcurl4-openssl-dev
+        Rscript --vanilla scripts/install-macro-packages.R
+        Rscript --vanilla tests/forecast-cpi-ppi.R
+    - name: Test macro model
+      if: inputs.forecast-only != 'true'
+      working-directory: .local/irf-model
+      shell: bash
+      run: Rscript --vanilla tests/var_irf_checks.R
+    - name: Refresh forecast
+      if: inputs.forecast-only == 'true'
+      shell: bash
+      env:
+        FRED_API_KEY: ${{ inputs.fred-key }}
+      run: |
+        mkdir -p .local
+        cp content/macro/snapshot.json .local/macro-candidate.json
+        Rscript --vanilla scripts/refresh-forecast.R .local/macro-candidate.json
+    - name: Refresh CPI, PPI and position responses
+      if: inputs.forecast-only != 'true'
+      shell: bash
+      env:
+        FRED_API_KEY: ${{ inputs.fred-key }}
+      run: Rscript --vanilla scripts/refresh-macro.R .local/irf-model/VAR_IRF_CPI_PPI.R .local/macro-candidate.json
+    - name: Validate and promote snapshot
+      shell: bash
+      run: |
+        node scripts/macro-static.mjs .local/macro-check .local/macro-candidate.json
+        mv .local/macro-candidate.json content/macro/snapshot.json
