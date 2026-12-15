@@ -1,13 +1,13 @@
 {
-  "targetMonth": "2026-11",
-  "forecastCutoff": "2026-10",
+  "targetMonth": "2026-12",
+  "forecastCutoff": "2026-11",
   "forecastStatus": "current",
   "forecastRefreshedOn": "2026-12-15",
   "forecast": {
-    "cpi": 0.24703892,
-    "cpiRange80": [-0.03389388, 0.52797173],
-    "ppi": 0.47852448,
-    "ppiRange80": [0.06743922, 0.88960975]
+    "cpi": 0.09854427,
+    "cpiRange80": [-0.18324178, 0.38033031],
+    "ppi": 0.25189351,
+    "ppiRange80": [-0.16287315, 0.66666016]
   },
   "modelCutoff": "2025-09",
   "holdingsAsOf": "2026-12-07",
