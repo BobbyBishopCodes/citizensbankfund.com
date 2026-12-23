@@ -2,7 +2,7 @@
   "targetMonth": "2026-12",
   "forecastCutoff": "2026-11",
   "forecastStatus": "current",
-  "forecastRefreshedOn": "2026-12-22",
+  "forecastRefreshedOn": "2026-12-23",
   "forecast": {
     "cpi": 0.09854427,
     "cpiRange80": [-0.18324178, 0.38033031],
