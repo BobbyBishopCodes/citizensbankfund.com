@@ -1,6 +1,7 @@
-export const pastPresidents = [
-  { name: 'Yusuf Sulaiman', role: 'Founder', image: '/assets/legacy/yusuf-sulaiman.png' },
-  { name: 'Milind Chaturvedi', role: 'Founder', image: '/assets/legacy/milind-chaturvedi.png' },
+export const foundingLeaders = [
+  { name: 'Yusuf Sulaiman', role: 'Founder', position: 'Past President', image: '/assets/legacy/yusuf-sulaiman.png' },
+  { name: 'Milind Chaturvedi', role: 'Founder', position: 'Past President', image: '/assets/legacy/milind-chaturvedi.png' },
+  { name: 'Gavin Conway', role: 'Co-Founder & Vice President', image: '/assets/legacy/gavin-conway.webp' },
 ];
 
 export const alumniDestinations = [

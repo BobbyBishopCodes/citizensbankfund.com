@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { alumniDestinations, alumniUniversities, pastPresidents } from '../data/legacy';
+import { alumniDestinations, alumniUniversities, foundingLeaders } from '../data/legacy';
 
 const destinationLogos: Record<string, string> = {
   BofA: '/assets/legacy/bofa.png',
@@ -15,17 +15,17 @@ export function LegacyPage() {
       <h1>Our Legacy</h1>
     </header>
 
-    <section className="legacy-presidents" aria-labelledby="past-presidents-title">
-      <h2 id="past-presidents-title" className="leadership-section-title">Past Presidents</h2>
+    <section className="legacy-presidents" aria-labelledby="founding-leaders-title">
+      <h2 id="founding-leaders-title" className="leadership-section-title">Founding Leadership</h2>
       <ol className="legacy-timeline">
-        {pastPresidents.map((president, index) => <li className="legacy-timeline-item" key={president.name}>
-          <figure className="legacy-timeline-portrait"><img src={president.image} alt={president.name} width="800" height="800" loading="lazy" /></figure>
+        {foundingLeaders.map((leader, index) => <li className="legacy-timeline-item" key={leader.name}>
+          <figure className="legacy-timeline-portrait"><img src={leader.image} alt={leader.name} width="800" height="800" loading="lazy" /></figure>
           <span className="legacy-timeline-marker" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
           <div className="legacy-timeline-copy">
             <span className="legacy-timeline-kicker">Founding leadership</span>
-            <h3>{president.name}</h3>
-            <p className="legacy-timeline-role">{president.role}</p>
-            <p className="legacy-timeline-position">Past President</p>
+            <h3>{leader.name}</h3>
+            <p className="legacy-timeline-role">{leader.role}</p>
+            {leader.position && <p className="legacy-timeline-position">{leader.position}</p>}
           </div>
         </li>)}
       </ol>
