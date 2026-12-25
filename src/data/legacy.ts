@@ -12,7 +12,7 @@ export const alumniDestinations = [
 ];
 
 export const alumniUniversities = [
-  { name: 'New York University', logo: '/assets/legacy/nyu.svg' },
+  { name: 'University of Chicago', logo: '/assets/legacy/uchicago.svg' },
   { name: 'Michigan Ross School of Business', logo: '/assets/legacy/ross.png' },
   { name: 'Emory University', logo: '/assets/legacy/emory.png' },
 ];
